@@ -231,3 +231,15 @@ export function getProjectBySlug(slug: string): ProjectCaseStudy | undefined {
 export function getFeaturedProjects(): ProjectCaseStudy[] {
   return projects.filter((p) => p.featured);
 }
+
+export function getEnterpriseProjects(): ProjectCaseStudy[] {
+  return projects.filter(
+    (p) => p.featured && !['ai-remediation', 'quality-report'].includes(p.motif),
+  );
+}
+
+export function getAiProjects(): ProjectCaseStudy[] {
+  return projects.filter(
+    (p) => p.featured && ['ai-remediation', 'quality-report'].includes(p.motif),
+  );
+}

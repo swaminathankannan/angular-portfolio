@@ -1,6 +1,6 @@
-import { AfterViewInit, Component, inject } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, OnDestroy, inject, viewChild } from '@angular/core';
 import { siteConfig } from '../../core/config/site.config';
-import { getFeaturedProjects } from '../../core/data/projects.data';
+import { getAiProjects, getEnterpriseProjects } from '../../core/data/projects.data';
 import { skillGroups } from '../../core/data/skills.data';
 import {
   educationEntries,
@@ -10,6 +10,7 @@ import {
 } from '../../core/data/experience.data';
 import { NavItem } from '../../core/models/content.models';
 import { ScrollSpyService } from '../../core/services/scroll-spy.service';
+import { GsapAnimationsService } from '../../core/services/gsap-animations.service';
 import { SiteHeaderComponent } from '../../layout/site-header/site-header.component';
 import { SiteFooterComponent } from '../../layout/site-footer/site-footer.component';
 import { SectionHeadingComponent } from '../../shared/section-heading/section-heading.component';
@@ -26,9 +27,12 @@ import { ProjectCardComponent } from '../../shared/project-card/project-card.com
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss',
 })
-export class HomeComponent implements AfterViewInit {
+export class HomeComponent implements AfterViewInit, OnDestroy {
+  private readonly host = viewChild.required<ElementRef<HTMLElement>>('pageRoot');
+
   protected readonly site = siteConfig;
-  protected readonly featuredProjects = getFeaturedProjects();
+  protected readonly enterpriseProjects = getEnterpriseProjects();
+  protected readonly aiProjects = getAiProjects();
   protected readonly skillGroups = skillGroups;
   protected readonly experience = experienceEntries;
   protected readonly education = educationEntries;
@@ -37,16 +41,26 @@ export class HomeComponent implements AfterViewInit {
 
   protected readonly navItems: NavItem[] = [
     { label: 'About', fragment: 'about' },
+    { label: 'Skills', fragment: 'skills' },
     { label: 'Experience', fragment: 'experience' },
     { label: 'Projects', fragment: 'projects' },
-    { label: 'Skills', fragment: 'skills' },
+    { label: 'AI', fragment: 'ai-projects' },
     { label: 'Contact', fragment: 'contact' },
   ];
 
   private readonly scrollSpy = inject(ScrollSpyService);
+  private readonly gsapAnim = inject(GsapAnimationsService);
 
   ngAfterViewInit(): void {
-    this.scrollSpy.observe(this.navItems.map((n) => n.fragment).concat(['hero']));
+    const fragments = this.navItems.map((n) => n.fragment).concat(['hero']);
+    this.scrollSpy.observe(fragments);
+    const root = this.host().nativeElement;
+    this.gsapAnim.heroIntro(root);
+    this.gsapAnim.revealOnScroll('[data-animate]');
+  }
+
+  ngOnDestroy(): void {
+    this.gsapAnim.kill();
   }
 
   protected scrollTo(fragment: string): void {

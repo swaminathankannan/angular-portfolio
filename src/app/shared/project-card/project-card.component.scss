@@ -6,151 +6,54 @@
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   overflow: hidden;
-  transition:
-    border-color 0.2s ease,
-    transform 0.2s ease,
-    box-shadow 0.2s ease;
+  transform-style: preserve-3d;
+  transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
 
   @media (prefers-reduced-motion: no-preference) {
     &:hover {
-      transform: translateY(-2px);
-      border-color: color-mix(in srgb, var(--color-accent) 35%, var(--color-border));
-      box-shadow: var(--shadow-card);
+      transform: translateY(-4px) rotateX(1deg);
+      border-color: var(--color-border-glow);
+      box-shadow: var(--shadow-card), var(--shadow-glow);
     }
-  }
-
-  &:focus-within {
-    border-color: color-mix(in srgb, var(--color-accent) 45%, var(--color-border));
   }
 }
 
 .motif {
-  height: 7.5rem;
+  position: relative;
+  height: 7.25rem;
   padding: 1rem;
   border-bottom: 1px solid var(--color-border);
-  background:
-    linear-gradient(180deg, var(--color-accent-dim), transparent 70%),
-    var(--color-bg-subtle);
+  background: linear-gradient(145deg, #151522, #0c0c14);
   display: grid;
   place-items: center;
+  overflow: hidden;
 }
 
-.motif-enterprise {
-  display: grid;
-  grid-template-columns: repeat(3, 2.4rem);
-  gap: 0.4rem;
-
-  span {
-    height: 1.75rem;
-    border-radius: 0.25rem;
-    border: 1px solid var(--color-border-strong);
-    background: var(--color-surface);
-
-    &:nth-child(1),
-    &:nth-child(5) {
-      border-color: color-mix(in srgb, var(--color-accent) 50%, var(--color-border));
-      background: color-mix(in srgb, var(--color-accent) 12%, var(--color-surface));
-    }
-  }
+.motif-glow {
+  position: absolute;
+  inset: -30%;
+  background: radial-gradient(circle at 30% 40%, rgba(139, 92, 246, 0.35), transparent 45%),
+    radial-gradient(circle at 70% 60%, rgba(249, 115, 22, 0.22), transparent 40%);
+  filter: blur(8px);
 }
 
-.motif-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1.35rem);
-  gap: 0.35rem;
-
-  i {
-    display: block;
-    height: 1.1rem;
-    border-radius: 2px;
-    background: var(--color-surface-elevated);
-    border: 1px solid var(--color-border);
-
-    &:nth-child(odd) {
-      background: color-mix(in srgb, var(--color-accent) 18%, var(--color-surface));
-      border-color: color-mix(in srgb, var(--color-accent) 40%, var(--color-border));
-    }
-  }
+.motif-label {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  background: var(--grad-primary);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
-.motif-bars {
-  display: flex;
-  align-items: flex-end;
-  gap: 0.45rem;
-  height: 4rem;
-
-  b {
-    display: block;
-    width: 0.85rem;
-    height: var(--h);
-    border-radius: 2px 2px 0 0;
-    background: linear-gradient(180deg, var(--color-accent-soft), var(--color-accent-deep));
-    opacity: 0.85;
-  }
-}
-
-.motif-pipeline {
-  display: flex;
-  align-items: center;
-  gap: 0.35rem;
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
-  letter-spacing: 0.04em;
-  color: var(--color-muted);
-
-  em {
-    font-style: normal;
-    padding: 0.3rem 0.45rem;
-    border-radius: 999px;
-    border: 1px solid var(--color-border-strong);
-    background: var(--color-surface);
-    color: var(--color-accent-soft);
-  }
-
-  span {
-    width: 0.75rem;
-    height: 1px;
-    background: var(--color-border-strong);
-  }
-}
-
-.motif-report {
-  width: min(100%, 12rem);
-  display: grid;
-  gap: 0.4rem;
-
-  .line {
-    height: 0.45rem;
-    border-radius: 999px;
-    background: var(--color-border-strong);
-
-    &.short {
-      width: 55%;
-    }
-
-    &.mid {
-      width: 72%;
-    }
-  }
-
-  .chip {
-    justify-self: start;
-    font-family: var(--font-mono);
-    font-size: 0.6rem;
-    letter-spacing: 0.08em;
-    padding: 0.2rem 0.45rem;
-    border-radius: 999px;
-    color: #041016;
-    background: var(--color-accent);
-    font-weight: 600;
-  }
-}
-
-.motif-default {
-  width: 4rem;
-  height: 4rem;
-  border-radius: 50%;
-  border: 1px dashed var(--color-border-strong);
+[data-motif='ai-remediation'] .motif-glow,
+[data-motif='quality-report'] .motif-glow {
+  background: radial-gradient(circle at 40% 40%, rgba(249, 115, 22, 0.35), transparent 45%),
+    radial-gradient(circle at 70% 30%, rgba(139, 92, 246, 0.25), transparent 40%);
 }
 
 .card-body {
@@ -169,12 +72,11 @@
 }
 
 .category {
-  font-family: var(--font-mono);
   font-size: 0.68rem;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--color-accent-soft);
-  font-weight: 500;
+  color: var(--color-violet-soft);
+  font-weight: 700;
 }
 
 .project-period {
@@ -194,11 +96,11 @@
     text-decoration: none;
 
     &:hover {
-      color: var(--color-accent-soft);
+      color: var(--color-orange-soft);
     }
 
     &:focus-visible {
-      outline: 2px solid var(--color-accent);
+      outline: 2px solid var(--color-violet-soft);
       outline-offset: 3px;
       border-radius: 2px;
     }
@@ -222,11 +124,10 @@
   list-style: none;
 
   li {
-    padding: 0.2rem 0.5rem;
-    border-radius: var(--radius-sm);
+    padding: 0.22rem 0.5rem;
+    border-radius: 999px;
     background: var(--color-bg);
     border: 1px solid var(--color-border);
-    font-family: var(--font-mono);
     font-size: 0.68rem;
     color: var(--color-muted);
   }
@@ -242,8 +143,8 @@
   gap: 0.35rem;
   margin-top: auto;
   font-size: 0.875rem;
-  font-weight: 600;
-  color: var(--color-accent-soft);
+  font-weight: 700;
+  color: var(--color-orange-soft);
   text-decoration: none;
 
   &:hover {
@@ -251,24 +152,8 @@
   }
 
   &:focus-visible {
-    outline: 2px solid var(--color-accent);
+    outline: 2px solid var(--color-violet-soft);
     outline-offset: 3px;
     border-radius: 2px;
-  }
-}
-
-:host-context(.project-card--featured) .project-card,
-.project-card.featured {
-  @media (min-width: 900px) {
-    display: grid;
-    grid-template-columns: 1.1fr 1fr;
-    align-items: stretch;
-
-    .motif {
-      height: auto;
-      min-height: 14rem;
-      border-bottom: 0;
-      border-right: 1px solid var(--color-border);
-    }
   }
 }

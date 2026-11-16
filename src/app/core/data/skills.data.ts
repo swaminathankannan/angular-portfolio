@@ -54,6 +54,12 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     category: 'Automation & AI-Assisted Engineering',
-    items: ['Python', 'Bash', 'Cursor-based remediation', 'Automated quality reporting'],
+    items: [
+      'Python',
+      'Bash',
+      'Cursor-based remediation',
+      'Automated quality reporting',
+      'AI engineering / RAG workflows',
+    ],
   },
 ];

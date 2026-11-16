@@ -1,22 +1,47 @@
 .hero {
-  padding-top: clamp(1.75rem, 4vw, 3rem);
-  padding-bottom: clamp(2.5rem, 6vw, 4rem);
   position: relative;
   overflow: hidden;
+  padding-top: clamp(2rem, 5vw, 3.5rem);
+  padding-bottom: clamp(3rem, 7vw, 5rem);
   border-bottom: 1px solid var(--color-border);
+  perspective: 1200px;
+}
 
-  &::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background-image:
-      linear-gradient(var(--grid-line) 1px, transparent 1px),
-      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-    background-size: 48px 48px;
-    mask-image: radial-gradient(ellipse 70% 60% at 30% 20%, #000 20%, transparent 70%);
-    pointer-events: none;
-    opacity: 0.45;
-  }
+.hero-orbs {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hero-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(40px);
+  opacity: 0.7;
+}
+
+.orb-a {
+  width: 28rem;
+  height: 28rem;
+  left: -8%;
+  top: -20%;
+  background: rgba(139, 92, 246, 0.35);
+}
+
+.orb-b {
+  width: 18rem;
+  height: 18rem;
+  right: 5%;
+  top: 10%;
+  background: rgba(249, 115, 22, 0.28);
+}
+
+.orb-c {
+  width: 14rem;
+  height: 14rem;
+  right: 30%;
+  bottom: -10%;
+  background: rgba(139, 92, 246, 0.2);
 }
 
 .hero-grid {
@@ -24,6 +49,7 @@
   gap: var(--space-6);
   align-items: center;
   position: relative;
+  z-index: 1;
 
   @media (min-width: 960px) {
     grid-template-columns: 1.15fr 0.85fr;
@@ -42,11 +68,7 @@
 
   .name {
     color: var(--color-text);
-    font-weight: 600;
-  }
-
-  .sep {
-    opacity: 0.5;
+    font-weight: 700;
   }
 }
 
@@ -54,10 +76,14 @@
   margin: 0 0 var(--space-4);
   font-family: var(--font-display);
   font-size: var(--text-4xl);
-  font-weight: 400;
-  letter-spacing: -0.035em;
-  line-height: 1.08;
-  max-width: 14ch;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  max-width: 13ch;
+  background: linear-gradient(120deg, #fff 20%, var(--color-violet-soft) 55%, var(--color-orange-soft));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .hero-intro {
@@ -65,7 +91,7 @@
   max-width: 36rem;
   font-size: var(--text-lg);
   line-height: 1.65;
-  color: color-mix(in srgb, var(--color-text) 82%, var(--color-muted));
+  color: color-mix(in srgb, var(--color-text) 78%, var(--color-muted));
 }
 
 .hero-cta {
@@ -83,16 +109,16 @@
   font-size: var(--text-sm);
 
   a {
-    color: var(--color-accent-soft);
+    color: var(--color-violet-soft);
     text-decoration: none;
-    font-weight: 500;
+    font-weight: 600;
 
     &:hover {
-      color: var(--color-text);
+      color: var(--color-orange-soft);
     }
 
     &:focus-visible {
-      outline: 2px solid var(--color-accent);
+      outline: 2px solid var(--color-violet-soft);
       outline-offset: 3px;
       border-radius: 2px;
     }
@@ -105,15 +131,24 @@
 
 .hero-panel {
   justify-self: end;
-  width: min(100%, 20.5rem);
+  width: min(100%, 21rem);
+  transform-style: preserve-3d;
+
+  @media (max-width: 959px) {
+    justify-self: center;
+  }
+}
+
+.panel-3d {
   border: 1px solid var(--color-border);
   border-radius: var(--radius-xl);
   background: var(--color-surface);
   overflow: hidden;
-  box-shadow: var(--shadow-hero);
+  box-shadow: var(--shadow-card), var(--shadow-glow);
+  transform: rotateY(-6deg) rotateX(4deg);
 
   @media (max-width: 959px) {
-    justify-self: center;
+    transform: none;
   }
 }
 
@@ -133,7 +168,7 @@
 .panel-meta {
   display: grid;
   gap: 0.65rem;
-  padding: 0.9rem 1rem 1.1rem;
+  padding: 0.95rem 1rem 1.15rem;
 }
 
 .meta-row {
@@ -141,11 +176,11 @@
   gap: 0.2rem;
 
   span {
-    font-family: var(--font-mono);
     font-size: 0.65rem;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--color-muted);
+    font-weight: 700;
   }
 
   code {
@@ -153,7 +188,7 @@
     background: transparent;
     padding: 0;
     font-size: 0.72rem;
-    color: var(--color-accent-soft);
+    color: var(--color-violet-soft);
   }
 }
 
@@ -171,7 +206,7 @@
   margin: 0;
   font-size: 1.02rem;
   line-height: 1.7;
-  color: color-mix(in srgb, var(--color-text) 88%, var(--color-muted));
+  color: color-mix(in srgb, var(--color-text) 86%, var(--color-muted));
 }
 
 .approach-card {
@@ -183,11 +218,10 @@
   h3 {
     margin: 0 0 1rem;
     font-size: var(--text-sm);
-    letter-spacing: 0.04em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--color-accent-soft);
-    font-family: var(--font-mono);
-    font-weight: 500;
+    color: var(--color-orange-soft);
+    font-weight: 700;
   }
 
   ol {
@@ -210,13 +244,13 @@
   .step {
     display: grid;
     place-items: center;
-    width: 1.5rem;
-    height: 1.5rem;
+    width: 1.55rem;
+    height: 1.55rem;
     border-radius: 50%;
-    border: 1px solid var(--color-border-strong);
-    font-family: var(--font-mono);
-    font-size: 0.68rem;
-    color: var(--color-accent-soft);
+    background: var(--grad-primary);
+    font-size: 0.7rem;
+    color: #fff;
+    font-weight: 700;
   }
 }
 
@@ -247,13 +281,12 @@
 .company {
   margin: 0;
   color: var(--color-text);
-  font-weight: 500;
+  font-weight: 600;
   font-size: 0.95rem;
 }
 
 .period {
   margin: 0.4rem 0 0;
-  font-family: var(--font-mono);
   font-size: 0.75rem;
   color: var(--color-muted);
 }
@@ -281,12 +314,11 @@
 
 .education-title {
   margin: 0 0 1rem;
-  font-family: var(--font-mono);
   font-size: var(--text-xs);
-  letter-spacing: 0.08em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--color-accent-soft);
-  font-weight: 500;
+  color: var(--color-orange-soft);
+  font-weight: 700;
 }
 
 .education-list {
@@ -309,7 +341,6 @@
     background: var(--color-surface);
     color: var(--color-muted);
     font-size: 0.9rem;
-    line-height: 1.45;
   }
 
   strong {
@@ -317,7 +348,6 @@
   }
 
   .edu-detail {
-    font-family: var(--font-mono);
     font-size: 0.75rem;
   }
 }
@@ -342,7 +372,7 @@
 
       ::ng-deep .project-card {
         display: grid;
-        grid-template-columns: minmax(14rem, 0.9fr) 1.2fr;
+        grid-template-columns: minmax(14rem, 0.85fr) 1.2fr;
         align-items: stretch;
 
         .motif {
@@ -352,6 +382,16 @@
           border-right: 1px solid var(--color-border);
         }
       }
+    }
+  }
+}
+
+.ai-grid {
+  @media (min-width: 1100px) {
+    grid-template-columns: repeat(2, 1fr);
+
+    .showcase-item {
+      grid-column: auto;
     }
   }
 }
@@ -377,12 +417,11 @@
 
   h3 {
     margin: 0 0 0.7rem;
-    font-family: var(--font-mono);
     font-size: 0.7rem;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--color-accent-soft);
-    font-weight: 500;
+    color: var(--color-violet-soft);
+    font-weight: 700;
   }
 
   ul {
@@ -396,7 +435,7 @@
 
   li {
     padding: 0.25rem 0.5rem;
-    border-radius: var(--radius-sm);
+    border-radius: 999px;
     background: var(--color-bg);
     font-size: 0.75rem;
     color: var(--color-muted);
@@ -426,29 +465,30 @@
 .contact-row {
   display: grid;
   gap: 0.15rem;
-  padding: 0.9rem 1.05rem;
+  padding: 0.95rem 1.1rem;
   border-radius: var(--radius-md);
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   text-decoration: none;
-  transition: border-color 0.2s ease, background 0.2s ease;
+  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
 
   &:hover {
-    border-color: color-mix(in srgb, var(--color-accent) 40%, var(--color-border));
-    background: var(--color-surface-elevated);
+    border-color: var(--color-border-glow);
+    background: var(--color-surface-2);
+    box-shadow: var(--shadow-glow);
   }
 
   &:focus-visible {
-    outline: 2px solid var(--color-accent);
+    outline: 2px solid var(--color-violet-soft);
     outline-offset: 2px;
   }
 
   .label {
-    font-family: var(--font-mono);
     font-size: 0.68rem;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--color-muted);
+    font-weight: 700;
   }
 
   .value {

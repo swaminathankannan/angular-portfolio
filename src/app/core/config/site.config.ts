@@ -3,8 +3,8 @@
  */
 export const siteConfig = {
   name: 'Swaminathan Kannan',
-  title: 'Frontend Software Engineer',
-  tagline: 'Angular · TypeScript · Enterprise UI',
+  title: 'Angular Frontend Developer',
+  tagline: 'Angular · TypeScript · Enterprise UI · AI Engineering',
   location: 'Trichy, Tamil Nadu, India',
   email: 'swaminathankannank@gmail.com',
   phone: '+91 6374528425',
@@ -18,8 +18,8 @@ export const siteConfig = {
     portfolio: 'https://swaminathan-portfolio.vercel.app',
   },
   meta: {
-    title: 'Swaminathan Kannan — Frontend Software Engineer',
+    title: 'Swaminathan Kannan — Angular Frontend Developer',
     description:
-      'Frontend Software Engineer specializing in enterprise Angular applications, DevExtreme data grids, RBAC, and AI-assisted code-quality automation.',
+      'Angular Frontend Developer specializing in enterprise Angular applications, DevExtreme data grids, RBAC, and AI-assisted engineering workflows.',
   },
 } as const;

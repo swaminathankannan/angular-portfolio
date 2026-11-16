@@ -3,7 +3,7 @@ import { HomeComponent } from './pages/home/home.component';
 import { ProjectDetailComponent } from './pages/project-detail/project-detail.component';
 
 export const routes: Routes = [
-  { path: '', component: HomeComponent, title: 'Swaminathan Kannan — Frontend Software Engineer' },
+  { path: '', component: HomeComponent, title: 'Swaminathan Kannan — Angular Frontend Developer' },
   { path: 'projects/:slug', component: ProjectDetailComponent },
   { path: '**', redirectTo: '' },
 ];

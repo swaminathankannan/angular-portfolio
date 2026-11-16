@@ -146,9 +146,13 @@
   overflow: hidden;
   box-shadow: var(--shadow-card), var(--shadow-glow);
   transform: rotateY(-6deg) rotateX(4deg);
+  contain: layout paint;
+  // Reserve space so late font metrics do not shift the hero panel.
+  min-height: 28rem;
 
   @media (max-width: 959px) {
     transform: none;
+    min-height: 0;
   }
 }
 
@@ -169,6 +173,7 @@
   display: grid;
   gap: 0.65rem;
   padding: 0.95rem 1rem 1.15rem;
+  min-height: 7.25rem;
 }
 
 .meta-row {

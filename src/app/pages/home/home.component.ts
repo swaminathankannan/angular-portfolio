@@ -55,8 +55,21 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
     const fragments = this.navItems.map((n) => n.fragment).concat(['hero']);
     this.scrollSpy.observe(fragments);
     const root = this.host().nativeElement;
-    this.gsapAnim.heroIntro(root);
-    this.gsapAnim.revealOnScroll('[data-animate]');
+    // Defer GSAP until the browser is idle so it stays off the critical path / TBT window.
+    const startAnimations = () => {
+      void this.gsapAnim.heroIntro(root);
+      void this.gsapAnim.revealOnScroll('[data-animate]');
+    };
+    const ric = (
+      window as Window & {
+        requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      }
+    ).requestIdleCallback;
+    if (typeof ric === 'function') {
+      ric(startAnimations, { timeout: 1500 });
+    } else {
+      window.setTimeout(startAnimations, 200);
+    }
   }
 
   ngOnDestroy(): void {

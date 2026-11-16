@@ -1,45 +1,67 @@
 import { Injectable, PLATFORM_ID, inject } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+type GsapModule = typeof import('gsap');
+type ScrollTriggerModule = typeof import('gsap/ScrollTrigger');
 
 @Injectable({ providedIn: 'root' })
 export class GsapAnimationsService {
   private readonly platformId = inject(PLATFORM_ID);
-  private registered = false;
+  private gsap: GsapModule['default'] | null = null;
+  private scrollTrigger: ScrollTriggerModule['ScrollTrigger'] | null = null;
+  private loadPromise: Promise<boolean> | null = null;
 
-  private ensure(): boolean {
+  private async load(): Promise<boolean> {
     if (!isPlatformBrowser(this.platformId)) {
       return false;
     }
-    if (!this.registered) {
-      gsap.registerPlugin(ScrollTrigger);
-      this.registered = true;
+    if (this.gsap && this.scrollTrigger) {
+      return true;
     }
-    return true;
+    if (!this.loadPromise) {
+      this.loadPromise = Promise.all([import('gsap'), import('gsap/ScrollTrigger')]).then(
+        ([gsapMod, stMod]) => {
+          this.gsap = gsapMod.default;
+          this.scrollTrigger = stMod.ScrollTrigger;
+          this.gsap.registerPlugin(this.scrollTrigger);
+          return true;
+        },
+      );
+    }
+    return this.loadPromise;
   }
 
-  heroIntro(root: HTMLElement): void {
-    if (!this.ensure()) {
+  async heroIntro(root: HTMLElement): Promise<void> {
+    if (!(await this.load()) || !this.gsap) {
       return;
     }
+    const gsap = this.gsap;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const q = gsap.utils.selector(root);
     if (reduce) {
-      gsap.set([q('.hero-reveal'), q('.hero-orb'), q('.hero-panel')], { opacity: 1, clearProps: 'transform' });
+      gsap.set([q('.hero-reveal'), q('.hero-orb'), q('.hero-panel')], {
+        opacity: 1,
+        clearProps: 'transform',
+      });
       return;
     }
 
+    // Animate opacity/transform only so layout boxes stay stable (avoids CLS on the panel).
     const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-    tl.from(q('.hero-orb'), { opacity: 0, scale: 0.7, duration: 1.1 }, 0)
-      .from(q('.hero-reveal'), { y: 36, opacity: 0, duration: 0.8, stagger: 0.08 }, 0.15)
-      .from(q('.hero-panel'), { y: 48, opacity: 0, rotateX: 8, duration: 1 }, 0.25);
+    tl.from(q('.hero-orb'), { opacity: 0, scale: 0.7, duration: 1.1, force3D: true }, 0)
+      .from(
+        q('.hero-reveal'),
+        { y: 36, opacity: 0, duration: 0.8, stagger: 0.08, force3D: true },
+        0.15,
+      )
+      .from(q('.hero-panel'), { opacity: 0, duration: 0.9, force3D: true }, 0.25);
   }
 
-  revealOnScroll(selector = '[data-animate]'): void {
-    if (!this.ensure()) {
+  async revealOnScroll(selector = '[data-animate]'): Promise<void> {
+    if (!(await this.load()) || !this.gsap) {
       return;
     }
+    const gsap = this.gsap;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       gsap.set(selector, { opacity: 1, clearProps: 'transform' });
       return;
@@ -61,9 +83,9 @@ export class GsapAnimationsService {
   }
 
   kill(): void {
-    if (!isPlatformBrowser(this.platformId)) {
+    if (!isPlatformBrowser(this.platformId) || !this.scrollTrigger) {
       return;
     }
-    ScrollTrigger.getAll().forEach((t) => t.kill());
+    this.scrollTrigger.getAll().forEach((t) => t.kill());
   }
 }

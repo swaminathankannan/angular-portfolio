@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://angular-portfolio-self-rho.vercel.app/sitemap.xml

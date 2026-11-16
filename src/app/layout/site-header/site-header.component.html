@@ -1,7 +1,7 @@
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <header class="site-header" [class.menu-open]="menuOpen">
   <div class="container header-inner">
-    <a class="brand" routerLink="/" (click)="closeMenu()">
+    <a class="brand" routerLink="/" [attr.aria-label]="site.name" (click)="closeMenu()">
       <span class="brand-mark" aria-hidden="true">SK</span>
       <span class="brand-text">{{ site.name }}</span>
     </a>

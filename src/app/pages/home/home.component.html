@@ -1,4 +1,4 @@
-<div #pageRoot>
+<div>
   <app-site-header mode="home" [navItems]="navItems" />
 
   <main id="main-content">
@@ -10,33 +10,35 @@
       </div>
       <div class="container hero-grid">
         <div class="hero-copy">
+          <p class="hero-kicker hero-reveal">
+            <span class="status-dot" aria-hidden="true"></span>
+            {{ site.yearsExperience }} · Angular 17–20 · Full Stack
+          </p>
           <p class="hero-identity hero-reveal">
             <span class="name">{{ site.name }}</span>
-            <span class="sep" aria-hidden="true">·</span>
-            <span class="role">{{ site.title }}</span>
           </p>
           <h1 id="hero-title" class="hero-title hero-reveal">
-            Enterprise Angular interfaces with cinematic craft
+            {{ site.title }}
           </h1>
           <p class="hero-intro hero-reveal">
-            Angular Frontend Developer with 3.5+ years building RBAC-aware grids, forms, and
-            document workflows—plus AI-assisted SonarQube remediation and quality reporting.
+            {{ site.yearsExperience }} building enterprise Angular applications, Keycloak OIDC SSO,
+            DevExtreme large-data grids, and AI-assisted development with Java and Python backends.
           </p>
           <div class="hero-cta hero-reveal">
             <button type="button" class="btn btn-primary" (click)="scrollTo('projects')">
-              Explore projects
+              View projects
             </button>
             <a class="btn btn-secondary" [href]="site.resumePath" download>Download resume</a>
           </div>
           <div class="hero-links hero-reveal">
             <a [href]="site.links.linkedin" target="_blank" rel="noopener noreferrer">LinkedIn</a>
             <a [href]="site.links.github" target="_blank" rel="noopener noreferrer">GitHub</a>
-            <span class="location">{{ site.location }}</span>
+            <a [href]="'mailto:' + site.email">{{ site.email }}</a>
           </div>
         </div>
 
-        <aside class="hero-panel" aria-label="Profile snapshot">
-          <div class="panel-3d">
+        <aside class="hero-panel hero-reveal" aria-label="Profile snapshot">
+          <div class="panel-glass">
             <figure class="portrait">
               <img
                 [src]="site.profileImagePath"
@@ -48,10 +50,11 @@
                 fetchpriority="high"
               />
             </figure>
-            <div class="panel-meta" aria-hidden="true">
-              <div class="meta-row"><span>Focus</span><code>Angular · RxJS · DevExtreme</code></div>
-              <div class="meta-row"><span>Delivery</span><code>GitLab CI · SonarQube · Playwright</code></div>
-              <div class="meta-row"><span>AI ops</span><code>Python · Cursor SDK · RAG tooling</code></div>
+            <div class="panel-meta">
+              <div class="meta-row"><span>Focus</span><code>Angular · Java · TypeScript</code></div>
+              <div class="meta-row"><span>Auth</span><code>Keycloak OIDC · OAuth 2.0</code></div>
+              <div class="meta-row"><span>Data UI</span><code>DevExtreme · RxJS · RBAC</code></div>
+              <div class="meta-row"><span>AI</span><code>Cursor SDK · FastAPI · LLM APIs</code></div>
             </div>
           </div>
         </aside>
@@ -63,14 +66,14 @@
         <div data-animate>
           <app-section-heading
             eyebrow="01 — About"
-            title="Product-minded Angular engineering"
-            description="Operator-facing software: typed APIs, reusable components, and maintainable delivery."
+            title="Enterprise Angular with full-stack range"
+            description="Angular, TypeScript, Java, Python, and AI-assisted delivery for data-heavy product work."
           />
         </div>
         <div class="about-grid">
           <p class="lead" data-animate>{{ summary }}</p>
           <div class="approach-card" data-animate>
-            <h3>Engineering approach</h3>
+            <h3>How I work</h3>
             <ol>
               @for (item of approach; track item; let i = $index) {
                 <li>
@@ -89,8 +92,8 @@
         <div data-animate>
           <app-section-heading
             eyebrow="02 — Skills"
-            title="How I ship"
-            description="Grouped by delivery practice—Angular ecosystem, data UI, and AI-assisted engineering."
+            title="Technical skills"
+            description="Frontend, full stack, delivery, and AI automation — taken from the current resume."
           />
         </div>
         <div class="skills-grid">
@@ -114,26 +117,31 @@
           <app-section-heading
             eyebrow="03 — Experience"
             title="Where the work happened"
-            description="Enterprise Angular delivery at Niiv Software, plus earlier internship experience."
+            description="Frontend Software Engineer at Niiv Software, July 2022 to present."
           />
         </div>
         <div class="timeline">
           @for (job of experience; track job.company) {
             <article class="timeline-item" data-animate>
-              <div class="timeline-meta">
-                <h3>{{ job.role }}</h3>
-                <p class="company">{{ job.company }}</p>
-                <p class="period">{{ job.period }}</p>
+              <div class="timeline-rail" aria-hidden="true">
+                <span class="timeline-dot"></span>
               </div>
-              <div class="timeline-body">
-                <p>{{ job.summary }}</p>
-                @if (job.highlights.length) {
-                  <ul>
-                    @for (point of job.highlights; track point) {
-                      <li>{{ point }}</li>
-                    }
-                  </ul>
-                }
+              <div class="timeline-card">
+                <div class="timeline-meta">
+                  <p class="period">{{ job.period }}</p>
+                  <h3>{{ job.role }}</h3>
+                  <p class="company">{{ job.company }}</p>
+                </div>
+                <div class="timeline-body">
+                  <p>{{ job.summary }}</p>
+                  @if (job.highlights.length) {
+                    <ul>
+                      @for (point of job.highlights; track point) {
+                        <li>{{ point }}</li>
+                      }
+                    </ul>
+                  }
+                </div>
               </div>
             </article>
           }
@@ -158,12 +166,12 @@
         <div data-animate>
           <app-section-heading
             eyebrow="04 — Projects"
-            title="Enterprise Angular platforms"
-            description="Verified case studies from recycling certification, marketplace, and compliance products."
+            title="Selected work"
+            description="TraceLens AI first, then this Angular portfolio."
           />
         </div>
         <div class="project-showcase">
-          @for (project of enterpriseProjects; track project.slug; let i = $index) {
+          @for (project of projects; track project.slug; let i = $index) {
             <div class="showcase-item" [class.featured]="i === 0" data-animate>
               <app-project-card [project]="project" />
             </div>
@@ -172,42 +180,19 @@
       </div>
     </section>
 
-    <section id="ai-projects" class="section">
-      <div class="container">
-        <div data-animate>
-          <app-section-heading
-            eyebrow="05 — AI Projects"
-            title="AI-assisted engineering workflows"
-            description="SonarQube remediation automation and bilingual quality reporting—built with Python, Cursor, and CI."
-          />
-        </div>
-        <div class="project-showcase ai-grid">
-          @for (project of aiProjects; track project.slug) {
-            <div class="showcase-item" data-animate>
-              <app-project-card [project]="project" />
-            </div>
-          }
-        </div>
-      </div>
-    </section>
-
-    <section id="contact" class="section section-alt contact-section">
+    <section id="contact" class="section contact-section">
       <div class="container contact-grid">
         <div data-animate>
           <app-section-heading
-            eyebrow="06 — Contact"
+            eyebrow="05 — Contact"
             title="Start a conversation"
-            description="Frontend engineering roles, Angular platforms, or questions about the work above."
+            description="Angular / Full Stack roles, or questions about the work above."
           />
         </div>
         <div class="contact-card" data-animate>
           <a class="contact-row" [href]="'mailto:' + site.email">
             <span class="label">Email</span>
             <span class="value">{{ site.email }}</span>
-          </a>
-          <a class="contact-row" [href]="'tel:' + site.phoneTel">
-            <span class="label">Phone</span>
-            <span class="value">{{ site.phone }}</span>
           </a>
           <a
             class="contact-row"

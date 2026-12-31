@@ -16,13 +16,7 @@ export interface ProjectLink {
   url: string;
 }
 
-export type ProjectMotif =
-  | 'enterprise'
-  | 'marketplace'
-  | 'compliance'
-  | 'ai-remediation'
-  | 'quality-report'
-  | 'portfolio';
+export type ProjectMotif = 'ai-debug' | 'portfolio';
 
 export interface ProjectCaseStudy {
   slug: string;
@@ -47,4 +41,10 @@ export interface ProjectCaseStudy {
 export interface NavItem {
   label: string;
   fragment: string;
+}
+
+export interface EducationEntry {
+  degree: string;
+  institution: string;
+  detail: string;
 }

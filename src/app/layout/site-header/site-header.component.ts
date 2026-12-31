@@ -4,6 +4,7 @@ import { NgClass } from '@angular/common';
 import { siteConfig } from '../../core/config/site.config';
 import { NavItem } from '../../core/models/content.models';
 import { ScrollSpyService } from '../../core/services/scroll-spy.service';
+import { ThemeService } from '../../core/services/theme.service';
 
 @Component({
   selector: 'app-site-header',
@@ -17,6 +18,7 @@ export class SiteHeaderComponent {
 
   protected readonly site = siteConfig;
   protected readonly scrollSpy = inject(ScrollSpyService);
+  protected readonly theme = inject(ThemeService);
   protected menuOpen = false;
 
   protected toggleMenu(): void {

@@ -15,16 +15,20 @@
     </h3>
     <p class="project-tagline">{{ project().tagline }}</p>
     <ul class="stack-list" aria-label="Technologies">
-      @for (tech of project().stack.slice(0, 4); track tech) {
+      @for (tech of project().stack; track tech) {
         <li>{{ tech }}</li>
       }
-      @if (project().stack.length > 4) {
-        <li class="more">+{{ project().stack.length - 4 }}</li>
-      }
     </ul>
-    <a class="card-link" [routerLink]="['/projects', project().slug]">
-      Case study
-      <span aria-hidden="true">→</span>
-    </a>
+    <div class="card-actions">
+      <a class="card-link" [routerLink]="['/projects', project().slug]">
+        Case study
+        <span aria-hidden="true">→</span>
+      </a>
+      @if (project().links[0]; as live) {
+        <a class="card-live" [href]="live.url" target="_blank" rel="noopener noreferrer">
+          {{ live.label }}
+        </a>
+      }
+    </div>
   </div>
 </article>

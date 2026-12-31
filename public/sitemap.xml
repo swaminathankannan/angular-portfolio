@@ -6,28 +6,13 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://angular-portfolio-self-rho.vercel.app/projects/crp</loc>
+    <loc>https://angular-portfolio-self-rho.vercel.app/projects/tracelens-ai</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://angular-portfolio-self-rho.vercel.app/projects/plastic-finder</loc>
+    <loc>https://angular-portfolio-self-rho.vercel.app/projects/angular-portfolio</loc>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://angular-portfolio-self-rho.vercel.app/projects/nest-platform</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://angular-portfolio-self-rho.vercel.app/projects/ai-sonar</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://angular-portfolio-self-rho.vercel.app/projects/daily-sonarqube-report</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.7</priority>
   </url>
 </urlset>

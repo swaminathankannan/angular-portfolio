@@ -38,11 +38,11 @@
     font-weight: 500;
 
     &:hover {
-      color: var(--color-orange-soft);
+      color: var(--color-accent-soft);
     }
 
     &:focus-visible {
-      outline: 2px solid var(--color-violet-soft);
+      outline: 2px solid var(--color-accent-soft);
       outline-offset: 3px;
       border-radius: 2px;
     }

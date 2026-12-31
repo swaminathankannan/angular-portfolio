@@ -1,6 +1,6 @@
 # Swaminathan Kannan — Portfolio
 
-Premium Angular portfolio site built with standalone components, strict TypeScript, and SCSS.
+Angular portfolio for Swaminathan Kannan — Angular / Full Stack (Angular + Java) Developer. Built with standalone components, strict TypeScript, and SCSS.
 
 ## Development
 

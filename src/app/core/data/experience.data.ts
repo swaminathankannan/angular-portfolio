@@ -1,4 +1,4 @@
-import { ExperienceEntry } from '../models/content.models';
+import { EducationEntry, ExperienceEntry } from '../models/content.models';
 
 export const experienceEntries: ExperienceEntry[] = [
   {
@@ -6,40 +6,39 @@ export const experienceEntries: ExperienceEntry[] = [
     role: 'Frontend Software Engineer',
     period: 'Jul 2022 – Present',
     summary:
-      'Building enterprise-grade Angular applications for data-intensive business workflows, with recent contributions to AI-assisted SonarQube remediation and automated quality reporting.',
+      'Enterprise Angular delivery across certification, batch, plant, company, and document workflows, plus Keycloak SSO, large-data grids, and AI-assisted engineering.',
     highlights: [
-      'Enterprise modules for recycling certification, plastics marketplace, and compliance reporting platforms.',
-      'Reusable component architecture with RBAC-aware UI and dynamic Reactive Forms.',
-      'GitLab CI/CD, Docker, SonarQube, and Playwright within delivery pipelines.',
+      'Built and maintained reusable Angular 19/20 components across 5 core enterprise modules (certification, batch, plant, company, document workflows) on the C.R.P./NEST platform using TypeScript, RxJS, and SCSS in an Agile/Scrum team.',
+      'Engineered DevExtreme DataGrid screens backed by CustomStore/DataSource server-side pagination (10 records/page) to handle 10K–50K+ enterprise records smoothly with live search, sorting, filtering, and export.',
+      'Delivered i18n (ngx-translate), role-based access control (RBAC) UI, Reactive Forms with multi-step validation, and dashboards; owned production support, troubleshooting, and root-cause analysis across releases.',
+      'Led the migration of Plastic Finder (P.F.) from Angular 17 to Angular 20, modernizing routing guards, marketplace/admin UI modules, and search filters while resolving nested search expression and catalog UX defects.',
+      'Integrated Angular frontends with enterprise backend REST APIs and microservices, validating contracts in Postman and verifying PostgreSQL/SQL data integrity prior to release.',
+      'Delivered Keycloak OIDC SSO (Authorization Code + PKCE) and OAuth 2.0 Token Exchange for Angular + FastAPI dashboards (Data Exchange CRP, Erion DWP stage/prod) with AI-assisted development (Cursor agents): single login from the Nest platform and API calls with each user\'s permissions, preserving RBAC.',
+      'Implemented shared cross-app logout (RP-initiated, back-channel, front-channel) with an exact trusted-issuer check in the Angular console, removed legacy basic-auth and password login, and configured multi-realm Keycloak with Docker Compose/Traefik deployment.',
+      'Architected AI-SONAR automated code-remediation pipelines (Python, Bash, Cursor SDK, GitLab CI/CD, Docker) across 21 repositories, automating scheduled weekly SonarQube analysis, AI-generated code fixes, post-fix build validation, and GitLab merge requests.',
+      'Built the AI-GUARD QA Reports Portal (Angular UI + FastAPI & GitLab API backend integration) and automated daily/weekly SonarQube reports in Python and ReportLab, publishing structured PDF/JSON evidence to GitLab Wiki.',
     ],
-  },
-  {
-    company: 'IBM Online Internship — Ceasura Technologies',
-    role: 'Intern',
-    period: '2021 – 2022',
-    summary: 'Contributed to process and workflow improvements that reduced raised-ticket volume.',
-    highlights: [],
   },
 ];
 
-export const educationEntries = [
+export const educationEntries: EducationEntry[] = [
   {
-    degree: 'M.Sc. Computer Science',
-    institution: 'Pioneer College of Arts and Science, Coimbatore',
-    detail: 'GPA 7.50/10 · 2024–2025',
+    degree: 'M.Sc. Computer Science (Correspondence)',
+    institution: 'Pioneer College of Arts & Science, Coimbatore',
+    detail: 'GPA 7.50/10 · 2023 – 2025',
   },
   {
     degree: 'B.Sc. Computer Science',
     institution: 'N.C.T College (Autonomous), Trichy',
-    detail: 'GPA 7.20/10 · 2019–2022',
+    detail: 'GPA 7.20/10 · 2019 – 2022',
   },
 ];
 
-export const professionalSummary = `Frontend Software Engineer with 3.5+ years of experience building enterprise-grade Angular applications for data-intensive, real-world business workflows. Skilled in TypeScript, RxJS, DevExtreme data grids, and reusable component architecture, with hands-on experience delivering role-based access control (RBAC), dynamic Reactive Forms, dashboards and reporting, and document-management modules. Comfortable operating within CI/CD and code-quality pipelines (GitLab, Docker, SonarQube), and has recently contributed to engineering automation initiatives that apply Python and Cursor-based AI-assisted tooling to SonarQube remediation and code-quality reporting.`;
+export const professionalSummary = `Software Engineer with 4+ years of experience building enterprise web applications with Angular (17–20), TypeScript, RxJS, HTML5, CSS3/SASS, and RESTful APIs in Agile/Scrum teams. Proven in scaling data-heavy UIs (10K–50K+ records), RBAC workflows, and frontend performance optimization, with full-stack exposure in Core Java, Spring Boot REST concepts, SQL, Python, FastAPI, Docker, GitLab CI/CD, and AI-driven code-quality automation (Cursor SDK, LLM APIs) across 21 repositories.`;
 
 export const engineeringApproach = [
-  'Favor clear module boundaries, typed contracts with backend APIs, and shared services that reduce duplication across features.',
-  'Design grids and forms for operators who work with large datasets—server-side pagination, validation, and predictable loading states.',
-  'Treat accessibility, responsive layout, and SonarQube-maintainable code as part of the feature, not a late pass.',
-  'Collaborate on API payload design and production issue resolution rather than treating integration as a handoff.',
+  'Build reusable Angular components and typed REST integrations for certification, batch, plant, company, and document workflows.',
+  'Design DevExtreme DataGrid screens with server-side pagination, search, sorting, filtering, and export for large enterprise datasets.',
+  'Deliver Keycloak OIDC SSO, OAuth 2.0 token exchange, RBAC-aware UI, and shared cross-app logout across Angular and FastAPI dashboards.',
+  'Use GitLab CI/CD, Docker, SonarQube, and AI-assisted development (Cursor agents, Cursor SDK) for remediation, reporting, and release support.',
 ];
